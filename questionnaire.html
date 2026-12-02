@@ -62,19 +62,23 @@
                     <div class="mb-3">
                         <label for="fullName" class="form-label">Full Name: </label>
                         <input type="text" class="form-control" id="fullName" name="fullName" required>
+                        <div class="invalid-feedback" id="fullNameError"></div>
                     </div>
                     <div class="mb-3">
                         <label for="studentId" class="form-label">Student ID:</label>
                         <input type="text" class="form-control" id="studentId" name="studentId" required>
+                        <div class="invalid-feedback" id="studentIdError"></div>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email:</label>
                         <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="invalid-feedback" id="emailError"></div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">How would you rate our website?</label>
                         <div class="form-check">
-                            <input type="radio" id="excellent" name="rating" value="Excellent" class="form-check-input" required>
+                            <input type="radio" id="excellent" name="rating" value="Excellent" class="form-check-input"
+                                required>
                             <label for="excellent" class="form-check-label">Excellent</label><br>
                             <input type="radio" id="good" name="rating" value="Good" class="form-check-input">
                             <label for="good" class="form-check-label">Good</label><br>
@@ -111,59 +115,64 @@
         // Get the questionnaire form using its ID
         const form = document.getElementById("questionnaireForm");
 
-        // Listen for the submit event
         form.addEventListener("submit", function (event) {
-            const fullName = document.getElementById("fullName").value.trim();
-
-            const namePattern = /^[A-Za-z ]{3,30}$/;
-            if (!namePattern.test(fullName)) {
-                alert("Please enter a valid name......");
-                event.preventDefault();
-                return;
-            }
-
-            // Get the student ID entered by the user
-            const studentId = document.getElementById("studentId").value.trim();
-
-            // Student ID must contain s with 6 numbers
-            const studentIdPattern = /^s[0-9]{6}$/i;
-
-            // Check if the student ID is valid
-            if (!studentIdPattern.test(studentId)) {
-                alert("Student ID must contain s then 6 numbers (ex: s123456)");
-                event.preventDefault();
-                return;
-            }
-
-            // Get the email entered by the user
-            const email = document.getElementById("email").value.trim();
-
-            // Define the email pattern
-            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-            // Check if the email is valid
-            if (!emailPattern.test(email)) {
-                alert("Please enter a valid email address.");
-                event.preventDefault();
-                return;
-            }
-
-            // Check if all required fields are valid
-            if (!form.checkValidity()) {
-                event.preventDefault();
-            }
-
-            // Show Bootstrap validation messages
-            form.classList.add("was-validated");
-
-            // Prevent the form from being submitted to another page
             event.preventDefault();
 
-            // Show success message if all fields are valid
+            const fullName = document.getElementById("fullName");
+            const studentId = document.getElementById("studentId");
+            const email = document.getElementById("email");
+
+            const namePattern = /^[A-Za-z ]{3,30}$/;
+            const studentIdPattern = /^s[0-9]{6}$/i;
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            // Reset custom validation messages
+            fullName.setCustomValidity("");
+            studentId.setCustomValidity("");
+            email.setCustomValidity("");
+
+            // Validate name
+            if (fullName.value.trim() !== "" &&
+                !namePattern.test(fullName.value.trim())) {
+                fullName.setCustomValidity(
+                    "Please enter a valid name (3-30 English letters)."
+                );
+            }
+
+            // Validate student ID
+            if (studentId.value.trim() !== "" &&
+                !studentIdPattern.test(studentId.value.trim())) {
+                studentId.setCustomValidity(
+                    "Student ID must start with s followed by 6 numbers (e.g. s123456)."
+                );
+            }
+
+            // Validate email
+            if (email.value.trim() !== "" &&
+                !emailPattern.test(email.value.trim())) {
+                email.setCustomValidity("Please enter a valid email address.");
+            }
+
+            // Show validation styles and messages
+            form.classList.add("was-validated");
+
+            // Display custom messages beside the relevant fields
+            document.getElementById("fullNameError").textContent =
+                fullName.validationMessage;
+            document.getElementById("studentIdError").textContent =
+                studentId.validationMessage;
+            document.getElementById("emailError").textContent =
+                email.validationMessage;
+
+            // Mark fields invalid or valid
+            [fullName, studentId, email].forEach(function (field) {
+                field.classList.toggle("is-invalid", !field.validity.valid);
+                field.classList.toggle("is-valid", field.validity.valid);
+            });
+
             if (form.checkValidity()) {
                 alert("Thank you! Your questionnaire has been submitted successfully.");
             }
-
         });
     </script>
 
