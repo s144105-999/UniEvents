@@ -122,22 +122,22 @@
 </div>
 
 <h4 class="text-primary mb-3">Add New Event</h4>
-        <form id="eventForm" onsubmit="addEvent(event)" class="row g-3">
+        <form id="eventForm" action="process_event.php" method="post" class="row g-3">
             <div class="col-md-3">
             <label class="form-label">Event Name</label>
-            <input type="text" id="eventName" class="form-control" required></div>
+            <input type="text" id="eventName" class="form-control" name="eventName" required></div>
             <div class="col-md-3">
             <label class="form-label">Date</label>
-            <input type="text" id="eventDate" class="form-control" placeholder="8 january 2026" required></div>
+            <input type="text" id="eventDate" class="form-control" placeholder="8 january 2026" name="eventDate" required></div>
             <div class="col-md-2">
             <label class="form-label">Time</label>
-            <input type="text" id="eventTime" class="form-control" placeholder="4:15 PM" required></div>
+            <input type="text" id="eventTime" class="form-control" placeholder="4:15 PM" name="eventTime" required></div>
             <div class="col-md-2">
             <label class="form-label">Location</label>
-            <input type="text" id="eventLocation" class="form-control" placeholder="main laibry" required ></div>
+            <input type="text" id="eventLocation" class="form-control" placeholder="main laibry" name="eventLocation" required ></div>
             <div class="col-md-2">
             <label class="form-label">Status</label>
-            <input type="text" id="eventStatus" class="form-control" value="Open for registration" required></div>
+            <input type="text" id="eventStatus" class="form-control" value="Open for registration" name="eventStatus" required></div>
             <div class="col-12">
             <button type="submit" class="btn btn-primary">Add Event</button>
             <button type="reset" class="btn btn-secondary">Clear</button></div>

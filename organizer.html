@@ -81,20 +81,19 @@
 <h2 class="text-primary fw-bold">Create New Event</h2>
 <p class="text-muted">Fill in the following form to submit new event information.</p>
 
-<form action="https://httpbin.org/get" method="get" id="createEventForm" onsubmit="addOrganizerEvent(event)" class="row g-3">
-
+<form action="process_organizer.php" method="post" id="createEventForm" class="row g-3">
     <div class="col-md-6">
                 <label class="form-label">Event Name: </label>
-                <input type="text" id="orgEventName" class="form-control" required></div>
+                <input type="text" id="orgEventName" class="form-control" name="eventName" required></div>
             <div class="col-md-3">
                 <label class="form-label">Event Date: </label>
-                <input type="date" id="orgEventDate" class="form-control" required></div>
+                <input type="date" id="orgEventDate" class="form-control" name="eventDate" required></div>
             <div class="col-md-3">
                 <label class="form-label">Event Time: </label>
-                <input type="time" id="orgEventTime" class="form-control" required></div>
+                <input type="time" id="orgEventTime" class="form-control" name="eventTime" required></div>
             <div class="col-md-4">
                 <label class="form-label">Event Location:</label>
-                <input type="text" id="orgLocation" class="form-control" required>
+                <input type="text" id="orgLocation" class="form-control" name="location" required>
     </div>
     <div class="col-md-4">
     <label class="form-label">Event Category:</label>

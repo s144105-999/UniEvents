@@ -51,7 +51,7 @@
             <p class="mb-1">We would like to hear your opinion about our university events.</p>
             <p class="text-muted mb-4">Please complete the form below.</p>
 
-            <form id="feedbackForm" class="needs-validation" novalidate action="https://httpbin.org/get" method="get">
+            <form id="feedbackForm" class="needs-validation" novalidate action="process_feedback.php" method="post">
                 <div class="mb-3">
                     <p class="form-label fw-bold">Full Name:</p>
                     <input type="text" name="fullname" id="fullname" class="form-control" required>
@@ -148,7 +148,7 @@
     const feedbackForm = document.getElementById("feedbackForm");
 
     feedbackForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+        
 
         const fullname = document.getElementById("fullname");
         const email = document.getElementById("email");
@@ -202,11 +202,10 @@
             field.classList.toggle("is-valid", field.validity.valid);
         });
 
-        if (!rating || !feedbackForm.checkValidity()) {
-            return;
-        }
-
-        alert("Thank you! Your feedback has been submitted successfully.");
+ if (!rating || !feedbackForm.checkValidity()) {
+    event.preventDefault();
+    return;
+}
     });
 
     // Clear validation styling when the form is reset

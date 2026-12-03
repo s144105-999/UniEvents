@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UniEvents - Fun Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<header class="bg-dark text-white text-center py-4">
+    <img src="logo.png" alt="UniEvents Logo" width="100" class="img-fluid">
+    <h1 class="mt-2">UniEvents</h1>
+    <p class="mb-0">University Events & Registration Platform</p>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">UniEvents</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="details.html">Event Details</a></li>
+                <li class="nav-item"><a class="nav-link" href="my-events.html">My Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="organizer.html">Organizer</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculate.html">Calculator</a></li>
+                <li class="nav-item"><a class="nav-link active" href="funpage.html">Fun Game</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-5">
+
+    <div class="bg-white rounded shadow-sm p-4 mb-4">
+        <h2 class="text-primary fw-bold">UniEvents Sentence Builder Game</h2>
+        <p class="text-muted">Click the words in the correct order to make a sentence about university events.</p>
+
+        <p class="fw-bold">Score: <span id="scoreDisplay">0</span> / 3</p>
+
+        <!-- Hint Section -->
+        <div class="alert alert-info">
+            <strong id="levelTitle">Sentence 1 of 3:</strong> <span id="hintText"></span>
+        </div>
+
+        <!-- Box where chosen words appear -->
+        <p class="fw-bold mb-1">Your Sentence:</p>
+        <div id="answerArea" class="border border-primary rounded p-3 mb-3 bg-light fs-5">
+            &nbsp;
+        </div>
+
+        <!-- Box containing word buttons -->
+        <p class="fw-bold mb-1">Click Words to Add:</p>
+        <div id="wordBank" class="border rounded p-3 mb-4">
+        </div>
+
+        <!-- Control Buttons -->
+        <div>
+            <button type="button" class="btn btn-primary" onclick="checkSentence()">Check Answer</button>
+            <button type="button" class="btn btn-warning" onclick="undoWord()">Undo Last Word</button>
+            <button type="button" class="btn btn-secondary" onclick="resetWords()">Clear Words</button>
+            <button type="button" class="btn btn-success" onclick="nextSentence()">Next Sentence</button>
+        </div>
+
+        <!-- Result Message -->
+        <p id="gameMessage" class="mt-3 fw-bold fs-5"></p>
+    </div>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">2026 UniEvents - Sultan Qaboos University</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Parallel arrays for target sentences, shuffled words, and hints
+    var sentences = [
+        "Students register for university events online",
+        "The programming workshop starts at ten",
+        "Organizers manage event capacity and feedback"
+    ];
+
+    var wordLists = [
+        ["events", "Students", "online", "register", "university", "for"],
+        ["ten", "workshop", "The", "at", "programming", "starts"],
+        ["feedback", "Organizers", "capacity", "manage", "and", "event"]
+    ];
+
+    var hints = [
+        "How SQU students sign up for campus activities.",
+        "Schedule of the coding workshop at SQU Campus.",
+        "Main duty of an event organizer."
+    ];
+
+    var currentIndex = 0;
+    var score = 0;
+    var selectedWords = [];
+    var usedStatus = [];
+
+    // This function loads the current level and displays the word buttons
+    function loadLevel() {
+        selectedWords = [];
+        usedStatus = [];
+        document.getElementById("gameMessage").innerHTML = "";
+        document.getElementById("levelTitle").innerHTML = "Sentence " + (currentIndex + 1) + " of " + sentences.length + ":";
+        document.getElementById("hintText").innerHTML = hints[currentIndex];
+        document.getElementById("answerArea").innerHTML = "&nbsp;";
+
+        var currentWords = wordLists[currentIndex];
+        var buttonsHTML = "";
+
+        // Loop through current words array to create buttons dynamically using innerHTML
+        for (var i = 0; i < currentWords.length; i++) {
+            usedStatus[i] = false;
+            buttonsHTML += '<button type="button" class="btn btn-outline-primary m-1" onclick="addWord(' + i + ')">' + currentWords[i] + '</button>';
+        }
+
+        document.getElementById("wordBank").innerHTML = buttonsHTML;
+    }
+
+    // This function adds the clicked word to selectedWords array using push()
+    function addWord(wordIndex) {
+        if (usedStatus[wordIndex] == false) {
+            var word = wordLists[currentIndex][wordIndex];
+            selectedWords.push(word);
+            usedStatus[wordIndex] = true;
+
+            // Join array elements with spaces and display in answerArea
+            document.getElementById("answerArea").innerHTML = selectedWords.join(" ");
+        } else {
+            alert("You already used this word!");
+        }
+    }
+
+    // This function removes the last added word using pop()
+    function undoWord() {
+        if (selectedWords.length > 0) {
+            var removedWord = selectedWords.pop();
+            var currentWords = wordLists[currentIndex];
+
+            // Mark the removed word as unused again
+            for (var i = 0; i < currentWords.length; i++) {
+                if (currentWords[i] == removedWord) {
+                    usedStatus[i] = false;
+                }
+            }
+
+            if (selectedWords.length == 0) {
+                document.getElementById("answerArea").innerHTML = "&nbsp;";
+            } else {
+                document.getElementById("answerArea").innerHTML = selectedWords.join(" ");
+            }
+        }
+    }
+
+    // This function resets the words for the current sentence
+    function resetWords() {
+        loadLevel();
+    }
+
+    // This function checks if the user's sentence matches the correct sentence
+    function checkSentence() {
+        var userSentence = selectedWords.join(" ");
+        var correctSentence = sentences[currentIndex];
+        var msg = document.getElementById("gameMessage");
+
+        if (userSentence == correctSentence) {
+            msg.style.color = "green";
+            msg.innerHTML = "Correct! Well done.";
+            score++;
+            document.getElementById("scoreDisplay").innerHTML = score;
+        } else {
+            msg.style.color = "red";
+            msg.innerHTML = "Not correct yet. Try again!";
+        }
+    }
+
+    // This function moves to the next sentence in the array
+    function nextSentence() {
+        if (currentIndex < sentences.length - 1) {
+            currentIndex++;
+            loadLevel();
+        } else {
+            alert("Game finished! Your final score is " + score + " out of " + sentences.length);
+        }
+    }
+
+    // Start the game when page loads
+    loadLevel();
+</script>
+</body>
+</html>

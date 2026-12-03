@@ -63,20 +63,20 @@
 
                         <h3 class="mb-3">Event Information</h3>
 
-                        <form id="capacityForm" class="needs-validation" novalidate>
+                        <form id="capacityForm" action="process_calculate.php" method="post" class="needs-validation" novalidate>
 
                             <div class="mb-3">
                                 <label for="eventName" class="form-label">
                                     Event Name:
                                 </label>
-                                <input type="text" class="form-control" id="eventName" required>
+                                <input type="text" class="form-control" id="eventName" name="eventName" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="eventType" class="form-label">
                                     Event Category:
                                 </label>
-                                <select class="form-select" id="eventType" required>
+                                <select class="form-select" id="eventType" name="eventType" required>
                                     <option value="">Choose a category</option>
                                     <option value="Technology">Technology</option>
                                     <option value="Sports">Sports</option>
@@ -89,21 +89,21 @@
                                 <label for="capacity" class="form-label">
                                     Total Capacity:
                                 </label>
-                                <input type="number" class="form-control" id="capacity" min="1" required>
+                                <input type="number" class="form-control" id="capacity"  name="capacity" min="1" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="registered" class="form-label">
                                     Currently Registered:
                                 </label>
-                                <input type="number" class="form-control" id="registered" min="0" required>
+                                <input type="number" class="form-control" id="registered" name="registered" min="0" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="newRegistrations" class="form-label">
                                     New Registrations:
                                 </label>
-                                <input type="number" class="form-control" id="newRegistrations" min="0" required>
+                                <input type="number" class="form-control" id="newRegistrations" name="newRegistrations" min="0" required>
                             </div>
 
                             <button type="submit" class="btn btn-primary">
@@ -129,78 +129,29 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-
         //get the form
         const form = document.getElementById("capacityForm");
 
         //listen for the Calculate button
         form.addEventListener("submit", function (event) {
 
-            event.preventDefault();
-
             //check if all fields are filled correctly
             if (!form.checkValidity()) {
+                event.preventDefault();
                 form.classList.add("was-validated");
-                return;}
-            //get values from the form
-            const eventName =document.getElementById("eventName").value;
-            const eventType =document.getElementById("eventType").value;
-            const capacity =Number(document.getElementById("capacity").value);
-            const registered =Number(document.getElementById("registered").value);
-            const newRegistrations =Number(document.getElementById("newRegistrations").value);
+                return;
+            }
+
+            const capacity = Number(document.getElementById("capacity").value);
+            const registered = Number(document.getElementById("registered").value);
 
             //this check that the current registrations do not exceed capacity
             if (registered > capacity) {
+                event.preventDefault();
                 alert("Registered students cannot exceed total capacity.");
-                return;}
-
-            //this calculate total registered students
-            const totalRegistered =registered+newRegistrations;
-
-            //this calculate available seats
-            const availableSeats =capacity-totalRegistered;
-
-            //this calculate occupancy percentage
-            const occupancy = (totalRegistered * 100) / capacity;
-
-            //this select the event category using switch
-            let category;
-            switch (eventType){
-                case "Technology":
-                    category = "Technology Event";
-                    break;
-                case "Sports":
-                    category = "Sports Event";
-                    break;
-                case "Cultural":
-                    category = "Cultural Event";
-                    break;
-                case "Academic":
-                    category = "Academic Event";
-                    break;
-                default:
-                    category = "Unknown Event";}
-            //this determine the event status using if and else
-            let status;
-            if(totalRegistered>capacity){
-                status ="The event is over capacity.";}
-            else if(totalRegistered === capacity){
-                status ="The event is fully booked.";} 
-            else if(occupancy >= 80 && occupancy < 100){
-                status ="The event is almost full.";}
-            else{
-                status ="There are available seats.";}
-
-            //display the results
-            document.getElementById("result").innerHTML =
-                "<h4>Calculation Results</h4>" +
-                "<p>Event Name: " + eventName + "</p>" +
-                "<p>Category: " + category + "</p>" +
-                "<p>Total Registered: " + totalRegistered + "</p>" +
-                "<p>Available Seats: " + availableSeats + "</p>" +
-                "<p>Occupancy: " + occupancy.toFixed(2) + "%</p>" +
-                "<p><strong>Status: " + status + "</strong></p>";});
-
+                return;
+            }
+        });
     </script>
 
 </body>

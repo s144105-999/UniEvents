@@ -58,7 +58,7 @@
         <div class="card shadow-sm">
             <div class="card-body p-4">
                 <h3> Questionnaire Form</h3>
-                <form id="questionnaireForm" class="needs-validation" novalidate>
+                <form id="questionnaireForm" action="process_questionnaire.php" method="post" class="needs-validation" novalidate>
                     <div class="mb-3">
                         <label for="fullName" class="form-label">Full Name: </label>
                         <input type="text" class="form-control" id="fullName" name="fullName" required>
@@ -116,7 +116,6 @@
         const form = document.getElementById("questionnaireForm");
 
         form.addEventListener("submit", function (event) {
-            event.preventDefault();
 
             const fullName = document.getElementById("fullName");
             const studentId = document.getElementById("studentId");
@@ -170,8 +169,8 @@
                 field.classList.toggle("is-valid", field.validity.valid);
             });
 
-            if (form.checkValidity()) {
-                alert("Thank you! Your questionnaire has been submitted successfully.");
+            if (!form.checkValidity()) {
+                event.preventDefault();
             }
         });
     </script>
